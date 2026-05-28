@@ -1,0 +1,53 @@
+bottle_detector_node:
+  ros__parameters:
+    camera_topic: /camera/image_raw
+    detection_topic: /detections/plastic_bottle
+    detection_threshold: 0.55
+    target_min_confidence: 0.55
+    target_max_area_ratio: 0.45
+    person_overlap_iou: 0.18
+    inference_interval_ms: 0
+    target_label: bottle
+
+map_builder_node:
+  ros__parameters:
+    sensor_source: scan
+    scan_topic: /scan
+    pointcloud_topic: /pointcloud
+    occupancy_topic: /local_map/occupancy_grid
+    map_frame_id: base_link
+    map_radius_m: 5.0
+    resolution_m: 0.10
+    laser_range_min_m: 0.10
+    laser_range_max_m: 5.0
+    pointcloud_obstacle_z_min_m: -0.30
+    pointcloud_obstacle_z_max_m: 1.50
+    pointcloud_stride: 4
+    occupied_value: 100
+    free_value: 0
+    unknown_value: -1
+
+mission_controller_node:
+  ros__parameters:
+    detection_topic: /detections/plastic_bottle
+    occupancy_topic: /local_map/occupancy_grid
+    cmd_vel_topic: /drone/cmd_vel
+    control_rate_hz: 10.0
+    detection_timeout_s: 0.75
+    map_timeout_s: 1.50
+    image_width_px: 640
+    image_height_px: 480
+    search_yaw_speed_rad_s: 0.45
+    search_forward_speed_m_s: 0.25
+    search_patrol_clearance_m: 1.25
+    approach_forward_speed_m_s: 0.65
+    approach_yaw_gain: 0.90
+    max_linear_speed_m_s: 1.00
+    max_angular_speed_rad_s: 1.20
+    obstacle_cost_threshold: 50
+    obstacle_stop_distance_m: 1.00
+    obstacle_avoid_distance_m: 1.80
+    avoidance_linear_speed_m_s: 0.20
+    avoid_turn_speed_rad_s: 0.85
+    bottle_center_tolerance: 0.08
+    bottle_stop_area_ratio: 0.20

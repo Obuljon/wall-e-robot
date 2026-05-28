@@ -1,0 +1,32 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+backend/.env
+admin-client/.env
+robot-client/.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+robot-client/.venv/
+
+# Node/Vite
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Rust
+target/
+
+# ROS/colcon
+build/
+install/
+log/
+
+# Local editor and OS files
+.DS_Store
+.idea/
+.vscode/
